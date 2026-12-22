@@ -59,3 +59,19 @@ footer a { color: var(--muted); }
   .hero .wordmark { font-size: 42px; }
   nav { gap: 12px; }
 }
+
+.form label { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+.form label:first-child { margin-top: 0; }
+.form input { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
+.form input:focus { border-color: #EC7A26; }
+.at { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.at:focus-within { border-color: #EC7A26; }
+.at span { padding-left: 14px; color: var(--muted); font-weight: 700; }
+.at input { border: 0; padding-left: 4px; }
+.form button { width: 100%; margin-top: 18px; font: inherit; font-weight: 800; font-size: 17px; color: #08110A; background: var(--pace); border: 0; border-radius: 14px; padding: 14px; cursor: pointer; }
+.form button:disabled { opacity: .6; }
+.hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.hint.yes { color: #4ade80; }
+.hint.no { color: #f87171; }
+.cta { display: inline-block; margin: 4px 0 8px; font-weight: 800; color: #08110A; background: var(--pace); padding: 12px 20px; border-radius: 14px; text-decoration: none; }
+.cta:hover { color: #08110A; opacity: .9; }

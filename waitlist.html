@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycr – join the waitlist and hold your @</title>
+<meta name="description" content="Join the Paycr waitlist and hold your @ before anyone else does.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="./"><img src="icon.png" alt=""><span class="wordmark">PAYCR</span></a>
+    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </header>
+
+  <h1>Get on the list.<br>Hold your @.</h1>
+  <p class="lede">Paycr is nearly here. Join the waitlist and your @ is held for you, so nobody else can take it.</p>
+  <div class="bar"></div>
+
+  <form id="join" class="card form" novalidate>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+    <label for="name">Your @</label>
+    <div class="at"><span>@</span><input id="name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yourname" required></div>
+    <p id="check" class="hint">3 to 20 letters, numbers, dots or underscores.</p>
+
+    <button id="go" type="submit">Join and hold my @</button>
+    <p id="out" class="hint" role="status"></p>
+  </form>
+
+  <div id="done" class="card" hidden>
+    <h3 id="place"></h3>
+    <p id="held"></p>
+    <p>When Paycr's out, make your account with this same email and your @ is waiting. Follow <a href="https://www.instagram.com/runwithpaycr/">@runwithpaycr</a> to see it first.</p>
+  </div>
+
+  <p class="hint">We only use your email to tell you when Paycr's ready and to match your @ to your account. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+  <footer>
+    <span>© 2026 Paycr</span>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </footer>
+</div>
+<script>
+// The app's public Supabase key: it can only call the two waitlist functions here, not read the list.
+const API = "https://ediejppqykmbtuempqlw.supabase.co/rest/v1/rpc/";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkaWVqcHBxeWttYnR1ZW1wcWx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDkzMjksImV4cCI6MjExMjEyNTMyOX0.74LkiwN88fUBKkBDieuobZgTfa6Wp7URdYTO2efA4qM";
+const call = (fn, body) => fetch(API + fn, {
+  method: "POST",
+  headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+  body: JSON.stringify(body)
+}).then(async r => ({ ok: r.ok, data: await r.json().catch(() => null) }));
+
+const $ = id => document.getElementById(id);
+const valid = n => /^[a-z0-9_.]{3,20}$/.test(n);
+let timer;
+
+$("name").addEventListener("input", e => {
+  const n = e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, "");
+  clearTimeout(timer);
+  if (!valid(n)) { $("check").textContent = "3 to 20 letters, numbers, dots or underscores."; $("check").className = "hint"; return; }
+  $("check").textContent = "Checking…"; $("check").className = "hint";
+  timer = setTimeout(async () => {
+    const r = await call("username_free", { name: n });
+    if ($("name").value !== n) return;
+    $("check").textContent = r.ok && r.data === true ? `@${n} is free.` : `@${n} is taken. Try another.`;
+    $("check").className = "hint " + (r.ok && r.data === true ? "yes" : "no");
+  }, 350);
+});
+
+$("join").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value.trim(), name = $("name").value;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("out").textContent = "Check your email address."; $("out").className = "hint no"; return; }
+  if (!valid(name)) { $("out").textContent = "Pick an @ first."; $("out").className = "hint no"; return; }
+  $("go").disabled = true; $("out").textContent = "Holding it…"; $("out").className = "hint";
+  const r = await call("join_waitlist", { email, name });
+  $("go").disabled = false;
+  if (!r.ok) {
+    $("out").textContent = r.data?.message || "Something went wrong. Try again.";
+    $("out").className = "hint no";
+    return;
+  }
+  $("join").hidden = true;
+  $("done").hidden = false;
+  $("place").textContent = `You're #${r.data} on the list.`;
+  $("held").textContent = `@${name} is held for you.`;
+});
+</script>
+</body>
+</html>
