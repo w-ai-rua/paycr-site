@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to Paycr</title>
+<meta name="description" content="A friend sent you an invite to Paycr, the running app. Skip the waitlist.">
+<meta property="og:title" content="You're invited to Paycr">
+<meta property="og:description" content="A friend saved you a spot. Skip the waitlist.">
+<meta property="og:image" content="https://w-ai-rua.github.io/paycr-site/apple-touch-icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .code { font: 900 34px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-align: center;
+          padding: 18px; border: 1px dashed var(--line); border-radius: 14px; background: var(--bg); margin: 6px 0 4px; word-break: break-all; }
+  .go { display: block; width: 100%; margin-top: 16px; font: inherit; font-weight: 800; font-size: 17px; color: #08110A;
+        background: var(--pace); border: 0; border-radius: 14px; padding: 15px; cursor: pointer; text-align: center; text-decoration: none; }
+  .go:hover { color: #08110A; opacity: .92; }
+  .ghost { display: block; text-align: center; margin-top: 14px; font-weight: 700; color: var(--fg); }
+  ol { padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="./"><img src="icon.png" alt=""><span class="wordmark">PAYCR</span></a>
+  </header>
+
+  <h1>You're invited.</h1>
+  <p class="lede">A friend saved you a spot on Paycr, the running app. Their code skips the waitlist, and you'll follow each other.</p>
+  <div class="bar"></div>
+
+  <div class="card">
+    <p class="hint">Your invite code</p>
+    <div id="code" class="code">—</div>
+    <button id="get" class="go" type="button">Copy code and get Paycr</button>
+    <a id="open" class="ghost" href="#">Already have Paycr? Open it</a>
+    <p id="out" class="hint" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>How to get in</h3>
+    <ol>
+      <li>Get Paycr from the App Store.</li>
+      <li>Sign in with Apple or Google.</li>
+      <li>Tap <b>Paste</b>, then <b>Get in</b>. That's it.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <span>© 2026 Paycr</span>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </footer>
+</div>
+<script>
+const STORE = "https://apps.apple.com/app/id6843826052";
+// Same rule as the app: letters, numbers and dashes, 4 to 24 long.
+const raw = new URLSearchParams(location.search).get("c") || "";
+const code = raw.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+const $ = id => document.getElementById(id);
+
+if (code.length >= 4) {
+  $("code").textContent = code;
+  $("open").href = "paycr://invite/" + encodeURIComponent(code);
+} else {
+  $("code").textContent = "No code";
+  $("out").textContent = "This link is missing its code. Ask your friend to send it again.";
+  $("open").hidden = true;
+}
+
+$("get").onclick = async () => {
+  if (code.length >= 4) {
+    try { await navigator.clipboard.writeText(code); $("out").textContent = "Copied " + code + ". Paste it in Paycr after you sign in."; }
+    catch { $("out").textContent = "Copy " + code + " and paste it in Paycr after you sign in."; }
+  }
+  setTimeout(() => { location.href = STORE; }, 700);
+};
+</script>
+</body>
+</html>
