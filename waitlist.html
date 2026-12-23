@@ -2,43 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paycr – join the waitlist and hold your @</title>
-<meta name="description" content="Join the Paycr waitlist and hold your @ before anyone else does.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paycr – save your @</title>
+<meta name="description" content="Paycr is invite-only. Save your @ and you're straight in when you sign up.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycr">
+<meta property="og:title" content="Save your @ on Paycr">
+<meta property="og:description" content="The running app that glows when you're on pace. Invite-only. Save your @ and you're straight in.">
+<meta property="og:url" content="https://w-ai-rua.github.io/paycr-site/join/">
+<meta property="og:image" content="https://w-ai-rua.github.io/paycr-site/og-waitlist.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+  body { background:
+    radial-gradient(700px 420px at 50% -8%, rgba(47,138,31,.28), transparent 70%),
+    radial-gradient(500px 360px at 100% 30%, rgba(236,122,38,.12), transparent 70%),
+    #07090d; }
+  .wrap { max-width: 520px; }
+  header.top { margin-bottom: 28px; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9be08a; border: 1px solid rgba(155,224,138,.25); background: rgba(47,138,31,.12); padding: 6px 12px; border-radius: 99px; }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  h1 { font-size: 52px; line-height: .98; letter-spacing: -0.035em; margin: 18px 0 14px; text-transform: uppercase; }
+  h1 em { font-style: italic; background: var(--pace); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: 17px; margin-bottom: 26px; }
+
+  /* The live profile card: what your @ will look like in the app */
+  .profile { position: relative; overflow: hidden; border-radius: 22px; padding: 18px; background: linear-gradient(160deg, #121722, #0c1017); border: 1px solid #232937; box-shadow: 0 0 0 1px rgba(74,222,128,.08), 0 24px 70px rgba(47,138,31,.22); }
+  .profile::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); pointer-events: none; }
+  .prow { display: flex; align-items: center; gap: 14px; }
+  .ring { width: 62px; height: 62px; border-radius: 50%; padding: 3px; background: var(--pace); flex: none; }
+  .ring span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #151a24; font-weight: 900; font-style: italic; font-size: 22px; letter-spacing: -.03em; background-clip: padding-box; }
+  .ring b { background: var(--pace); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .who { min-width: 0; }
+  .handle { font-weight: 900; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .handle.empty { color: #4b5363; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .stamp { margin-left: auto; align-self: flex-start; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; border-radius: 8px; border: 1.5px solid #4b5363; color: #4b5363; transform: rotate(4deg); transition: .2s; }
+  .stamp.free { border-color: #4ade80; color: #4ade80; }
+  .stamp.taken { border-color: #f87171; color: #f87171; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .stats div { background: rgba(255,255,255,.03); border: 1px solid #1d2330; border-radius: 12px; padding: 9px 10px; }
+  .stats b { display: block; font-size: 18px; font-weight: 900; font-style: italic; }
+  .stats small { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .glowbar { height: 5px; border-radius: 5px; background: var(--pace); margin-top: 14px; box-shadow: 0 0 18px rgba(217,207,46,.35); }
+
+  .form { margin-top: 18px; background: rgba(20,24,33,.7); backdrop-filter: blur(8px); }
+  .at { font-size: 18px; }
+  .at span { font-size: 20px; }
+  .form button { font-size: 18px; padding: 16px; text-transform: uppercase; font-style: italic; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(236,122,38,.25); }
+
+  .steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; margin: 0; color: #c9ced8; font-size: 15px; }
+  .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #08110A; background: var(--pace); }
+
+  #done { text-align: center; padding: 26px 20px; }
+  #done h3 { font-size: 30px; font-weight: 900; font-style: italic; letter-spacing: -.03em; margin: 0 0 6px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; margin: 14px 0 6px; padding: 13px 20px; border-radius: 14px; background: #f3f4f6; color: #07090d !important; font-weight: 800; text-decoration: none; }
+  .store svg { width: 20px; height: 20px; }
+  .small { font-size: 13px; }
+  @media (max-width: 560px) { h1 { font-size: 44px; } }
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a href="./"><img src="icon.png" alt=""><span class="wordmark">PAYCR</span></a>
-    <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <nav><a href="https://www.instagram.com/runwithpaycr/">Instagram</a></nav>
   </header>
 
-  <h1>Get on the list.<br>Hold your @.</h1>
-  <p class="lede">Paycr is nearly here. Join the waitlist and your @ is held for you, so nobody else can take it.</p>
-  <div class="bar"></div>
+  <span class="tag"><i></i>Invite-only · runners getting in now</span>
+  <h1>Save your <em>@</em><br>before it's gone.</h1>
+  <p class="lede">Paycr glows green when you're on pace and red when you're not. Save your @ now and you're straight in when you sign up.</p>
+
+  <div class="profile" aria-hidden="true">
+    <div class="prow">
+      <div class="ring"><span><b id="ini">P</b></span></div>
+      <div class="who">
+        <div id="handle" class="handle empty">@yourname</div>
+        <div class="sub">Runner · joined Paycr</div>
+      </div>
+      <div id="stamp" class="stamp">Pick one</div>
+    </div>
+    <div class="stats">
+      <div><b>0.0</b><small>km</small></div>
+      <div><b>–:––</b><small>/km</small></div>
+      <div><b>0</b><small>runs</small></div>
+    </div>
+    <div class="glowbar"></div>
+  </div>
 
   <form id="join" class="card form" novalidate>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-
     <label for="name">Your @</label>
     <div class="at"><span>@</span><input id="name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="yourname" required></div>
     <p id="check" class="hint">3 to 20 letters, numbers, dots or underscores.</p>
 
-    <button id="go" type="submit">Join and hold my @</button>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <p class="hint small">Use the email you'll sign up to Paycr with. That's how we let you in.</p>
+
+    <button id="go" type="submit">Save my @</button>
     <p id="out" class="hint" role="status"></p>
   </form>
 
   <div id="done" class="card" hidden>
     <h3 id="place"></h3>
     <p id="held"></p>
-    <p>When Paycr's out, make your account with this same email and your @ is waiting. Follow <a href="https://www.instagram.com/runwithpaycr/">@runwithpaycr</a> to see it first.</p>
+    <a class="store" href="https://apps.apple.com/au/app/paycr/id6843826052"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-4.1zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Get Paycr on the App Store</a>
+    <p class="hint small">Sign up with this same email and you skip the queue. Follow <a href="https://www.instagram.com/runwithpaycr/">@runwithpaycr</a> for drops.</p>
   </div>
 
-  <p class="hint">We only use your email to tell you when Paycr's ready and to match your @ to your account. See the <a href="privacy.html">Privacy Policy</a>.</p>
+  <ol class="steps">
+    <li>Save your @ here with your email.</li>
+    <li>Get Paycr and sign up with that same email.</li>
+    <li>You're in, and your @ is waiting.</li>
+  </ol>
+
+  <p class="hint small" style="margin-top:22px">We only use your email to let you in and tell you about Paycr. See the <a href="privacy.html">Privacy Policy</a>.</p>
 
   <footer>
     <span>© 2026 Paycr</span>
@@ -58,27 +143,35 @@ const call = (fn, body) => fetch(API + fn, {
 
 const $ = id => document.getElementById(id);
 const valid = n => /^[a-z0-9_.]{3,20}$/.test(n);
+const stamp = (text, cls) => { $("stamp").textContent = text; $("stamp").className = "stamp " + (cls || ""); };
 let timer;
 
 $("name").addEventListener("input", e => {
   const n = e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, "");
+  $("handle").textContent = "@" + (n || "yourname");
+  $("handle").className = "handle" + (n ? "" : " empty");
+  $("ini").textContent = (n.replace(/[^a-z]/g, "").slice(0, 2) || "P").toUpperCase();
   clearTimeout(timer);
-  if (!valid(n)) { $("check").textContent = "3 to 20 letters, numbers, dots or underscores."; $("check").className = "hint"; return; }
-  $("check").textContent = "Checking…"; $("check").className = "hint";
+  if (!valid(n)) { $("check").textContent = "3 to 20 letters, numbers, dots or underscores."; $("check").className = "hint"; stamp("Pick one"); return; }
+  $("check").textContent = "Checking…"; $("check").className = "hint"; stamp("Checking");
   timer = setTimeout(async () => {
     const r = await call("username_free", { name: n });
     if ($("name").value !== n) return;
-    $("check").textContent = r.ok && r.data === true ? `@${n} is free.` : `@${n} is taken. Try another.`;
-    $("check").className = "hint " + (r.ok && r.data === true ? "yes" : "no");
+    const free = r.ok && r.data === true;
+    $("check").textContent = free ? `@${n} is free.` : `@${n} is taken. Try another.`;
+    $("check").className = "hint " + (free ? "yes" : "no");
+    stamp(free ? "Free" : "Taken", free ? "free" : "taken");
   }, 350);
 });
 
 $("join").addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("email").value.trim(), name = $("name").value;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("out").textContent = "Check your email address."; $("out").className = "hint no"; return; }
   if (!valid(name)) { $("out").textContent = "Pick an @ first."; $("out").className = "hint no"; return; }
-  $("go").disabled = true; $("out").textContent = "Holding it…"; $("out").className = "hint";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("out").textContent = "Check your email address."; $("out").className = "hint no"; return; }
+  // Two people typo'd their email on the old page and can't be matched; catch the usual ones.
+  if (/@(gmai|gmial|gamil|gnail|hotmial|outlok)\.|\.(con|cmo|comm)$/i.test(email) && !confirm(`Is ${email} right? Check for a typo.`)) return;
+  $("go").disabled = true; $("out").textContent = "Saving it…"; $("out").className = "hint";
   const r = await call("join_waitlist", { email, name });
   $("go").disabled = false;
   if (!r.ok) {
@@ -88,8 +181,9 @@ $("join").addEventListener("submit", async e => {
   }
   $("join").hidden = true;
   $("done").hidden = false;
+  stamp("Saved", "free");
   $("place").textContent = `You're #${r.data} on the list.`;
-  $("held").textContent = `@${name} is held for you.`;
+  $("held").textContent = `@${name} is saved for you.`;
 });
 </script>
 </body>
