@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paycr for Android – be a tester</title>
+<meta name="description" content="Paycr is coming to Android. Leave your Google email and be one of the first to test it.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycr">
+<meta property="og:title" content="Paycr is coming to Android">
+<meta property="og:description" content="Leave your Google email and be one of the first to test it.">
+<meta property="og:url" content="https://paycr.app/android/">
+<meta property="og:image" content="https://paycr.app/apple-touch-icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { background:
+    radial-gradient(700px 420px at 50% -8%, rgba(47,138,31,.28), transparent 70%),
+    radial-gradient(500px 360px at 100% 30%, rgba(236,122,38,.12), transparent 70%),
+    #07090d; }
+  .wrap { max-width: 520px; }
+  header.top { margin-bottom: 28px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9be08a; border: 1px solid rgba(155,224,138,.25); background: rgba(47,138,31,.12); padding: 6px 12px; border-radius: 99px; }
+  h1 { font-size: 52px; line-height: .98; letter-spacing: -0.035em; margin: 18px 0 14px; text-transform: uppercase; }
+  h1 em { background: var(--pace); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+  .lede { font-size: 17px; margin-bottom: 22px; }
+  .form { background: rgba(20,24,33,.7); box-shadow: 0 24px 70px rgba(47,138,31,.22); }
+  .form button { font-size: 18px; padding: 16px; text-transform: uppercase; font-style: italic; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(236,122,38,.25); }
+  .steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; margin: 0; color: #c9ced8; font-size: 15px; }
+  .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #08110A; background: var(--pace); }
+  #done { text-align: center; padding: 26px 20px; outline: none; }
+  #done h2 { font-size: 30px; font-weight: 900; font-style: italic; letter-spacing: -.03em; margin: 0 0 6px; }
+  .small { font-size: 13px; }
+  @media (max-width: 560px) { h1 { font-size: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../"><img src="../icon.png" alt=""><span class="wordmark">PAYCR</span></a>
+    <nav><a href="https://www.instagram.com/runwithpaycr/">Instagram</a></nav>
+  </header>
+
+  <span class="tag">Testers wanted</span>
+  <h1>Paycr for <em>Android.</em></h1>
+  <p class="lede">We're bringing Paycr to Android, and we need Paycrs to test it before it can go on Google Play. Put your name down and we'll email you when it's ready.</p>
+
+  <form id="join" class="card form" novalidate>
+    <label for="email">Google email</label>
+    <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@gmail.com" aria-describedby="which out" required>
+    <p id="which" class="hint small">Use the one you're signed in to the Play Store with. Google only lets that one in.</p>
+    <button id="go" type="submit">Count me in</button>
+    <p id="out" class="hint" role="status"></p>
+  </form>
+
+  <div id="done" class="card" tabindex="-1" hidden>
+    <h2>You're on the list.</h2>
+    <p>We'll email you a link when the Android test opens.</p>
+    <p class="hint small">Want your @ too? <a href="../waitlist.html">Save it here</a> with the same email.</p>
+  </div>
+
+  <ol class="steps">
+    <li>Leave your Google email here.</li>
+    <li>When the test opens, we email you a link. Tap it and install Paycr from Google Play.</li>
+    <li>Run with it, and stay in the test for at least 14 days. Google won't let us launch without that.</li>
+  </ol>
+
+  <p class="hint small" style="margin-top:22px">We use your email only for the Android test, and give it to Google Play so it can let you in. See the <a href="../privacy.html">Privacy Policy</a>.</p>
+
+  <footer>
+    <span>© 2026 Paycr</span>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms of Use</a>
+  </footer>
+</div>
+<script>
+// The app's public Supabase key: here it can only add an email, not read the list.
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkaWVqcHBxeWttYnR1ZW1wcWx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDkzMjksImV4cCI6MjExMjEyNTMyOX0.74LkiwN88fUBKkBDieuobZgTfa6Wp7URdYTO2efA4qM";
+const $ = id => document.getElementById(id);
+const say = (text, cls) => { $("out").textContent = text; $("out").className = "hint " + (cls || ""); };
+
+$("join").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(email)) { say("Check your email address.", "no"); $("email").focus(); return; }
+  if (/@(gmai|gmial|gamil|gnail|hotmial|outlok)\.|\.(con|cmo|comm)$/i.test(email) && !confirm(`Is ${email} right? Check for a typo.`)) return;
+  $("go").disabled = true; say("Adding you…");
+  try {
+    const r = await fetch("https://ediejppqykmbtuempqlw.supabase.co/rest/v1/rpc/join_android", {
+      method: "POST",
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+    if (!r.ok) { say((await r.json().catch(() => null))?.message || "Something went wrong. Try again.", "no"); return; }
+    $("join").hidden = true; $("done").hidden = false; $("done").focus();
+  } catch { say("Couldn't reach Paycr. Check your connection and try again.", "no"); }
+  finally { $("go").disabled = false; }
+});
+</script>
+</body>
+</html>
